@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Giga Mall</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="navbar"></header>
+  <main>
+    <div class="container">
+      <div class="admin-tabs">
+        <button data-tab="dashboard">📊 Dashboard</button>
+        <button data-tab="products">📦 Products</button>
+        <button data-tab="orders">🧾 Orders</button>
+        <button data-tab="coupons">🏷️ Coupons</button>
+        <button data-tab="messages">✉️ Messages</button>
+        <button data-tab="users">👥 Users</button>
+        <button data-tab="settings">⚙️ Settings</button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="tab" id="tab-dashboard" hidden>
+        <div class="panel"><div class="stats" id="stats"></div></div>
+        <div class="panel">
+          <h3>Sales - Last 7 Days</h3>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="layout">
+          <div class="panel"><h3>Latest Orders</h3>
+            <div class="table-wrap"><table><thead><tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div>
+          </div>
+          <div class="panel"><h3>⚠️ Low Stock</h3><ul id="lowStock" style="margin-left:18px;line-height:1.8"></ul></div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="tab" id="tab-products" hidden>
+        <form class="panel" id="pForm">
+          <h3 id="formTitle">Add New Product</h3>
+          <input type="hidden" id="pId">
+          <div class="form-grid">
+            <div><label>Name</label><input id="pName" required></div>
+            <div><label>Category</label><select id="pCategory"></select></div>
+            <div><label>Regular Price (Rs)</label><input id="pPrice" type="number" min="0" required></div>
+            <div><label>Sale Price (0 = no sale)</label><input id="pSale" type="number" min="0" value="0"></div>
+            <div><label>Stock</label><input id="pStock" type="number" min="0" required></div>
+            <div><label>Emoji (if no photo)</label><input id="pEmoji" placeholder="👜"></div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label>Product Photo</label>
+              <input type="file" id="pFile" accept="image/*">
+              <img id="pPreview" class="preview" hidden>
+              <input type="hidden" id="pImage">
+            </div>
+            <div class="field"><label>Description</label><textarea id="pDesc" rows="3"></textarea></div>
+          </div>
+          <label class="check"><input type="checkbox" id="pFeatured"> Featured (show on home page)</label>
+          <label class="check" style="margin:8px 0 14px"><input type="checkbox" id="pActive" checked> Active (visible in the shop)</label>
+          <button class="btn">Save Product</button>
+          <button type="button" class="btn light" id="cancelEdit">Cancel</button>
+        </form>
+
+        <form class="panel" id="bulkForm">
+          <h3>🔥 Apply Sale to a Whole Category</h3>
+          <div class="inline-form">
+            <div><label>Category</label><select id="bulkCat"></select></div>
+            <div><label>Discount % (0 = remove sale)</label><input id="bulkPct" type="number" min="0" max="90" value="10"></div>
+            <button class="btn">Apply</button>
+          </div>
+        </form>
+
+        <div class="panel"><h3>All Products</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead>
+            <tbody id="prodTable"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="tab" id="tab-orders" hidden>
+        <div class="panel">
+          <div class="row"><h3>All Orders</h3>
+            <select id="oFilter" style="width:auto"><option value="">All</option><option>Pending</option><option>Confirmed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th></tr></thead>
+            <tbody id="orderTable"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- COUPONS -->
+      <section class="tab" id="tab-coupons" hidden>
+        <form class="panel" id="cForm">
+          <h3>New Coupon</h3>
+          <div class="inline-form">
+            <div><label>Code</label><input id="cCode" placeholder="EID20" required></div>
+            <div><label>Type</label><select id="cType"><option value="percent">Percent %</option><option value="fixed">Fixed Rs</option></select></div>
+            <div><label>Value</label><input id="cValue" type="number" min="1" required></div>
+            <div><label>Minimum Order</label><input id="cMin" type="number" min="0" value="0"></div>
+            <div><label>Expiry Date</label><input id="cExp" type="date"></div>
+            <button class="btn">Create</button>
+          </div>
+        </form>
+        <div class="panel"><h3>All Coupons</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Expiry</th><th>Active</th><th></th></tr></thead>
+            <tbody id="couponTable"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="tab" id="tab-messages" hidden>
+        <div class="panel"><h3>Customer Messages</h3><div id="msgList"></div></div>
+      </section>
+
+      <!-- USERS -->
+      <section class="tab" id="tab-users" hidden>
+        <div class="panel"><h3>All Users</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th></th></tr></thead>
+            <tbody id="userTable"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="tab" id="tab-settings" hidden>
+        <form class="panel" id="sForm">
+          <h3>Website Settings</h3>
+          <div class="form-grid">
+            <div><label>Shop Name</label><input id="sShop"></div>
+            <div><label>Top Announcement Bar</label><input id="sAnn"></div>
+            <div><label>Home Banner Title</label><input id="sHeroT"></div>
+            <div><label>Home Banner Subtitle</label><input id="sHeroS"></div>
+            <div><label>Phone</label><input id="sPhone"></div>
+            <div><label>Email</label><input id="sEmail"></div>
+            <div><label>Address</label><input id="sAddr"></div>
+            <div><label>WhatsApp Number (92300...)</label><input id="sWa"></div>
+            <div><label>Delivery Charge (Rs)</label><input id="sDel" type="number" min="0"></div>
+            <div><label>Free Delivery Above (Rs, 0 = off)</label><input id="sFree" type="number" min="0"></div>
+            <div><label>Categories (comma separated)</label><input id="sCats" placeholder="clothes, cosmetics, shoes, bags"></div>
+          </div>
+          <div class="field"><label>Payment Details (JazzCash / Bank account)</label><textarea id="sPay" rows="3"></textarea></div>
+          <button class="btn">Save Settings</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

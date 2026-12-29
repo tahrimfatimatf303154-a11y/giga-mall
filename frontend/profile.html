@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile - Giga Mall</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="navbar"></header>
+  <main>
+    <div class="container">
+      <form class="panel" id="pForm">
+        <h3>My Profile</h3>
+        <div class="form-grid">
+          <div><label>Full Name</label><input id="name" required></div>
+          <div><label>Email</label><input id="email" disabled></div>
+          <div><label>Phone</label><input id="phone"></div>
+          <div><label>City</label><input id="city"></div>
+        </div>
+        <div class="field"><label>Address</label><textarea id="address" rows="2"></textarea></div>
+        <button class="btn">Save Changes</button>
+      </form>
+
+      <form class="panel" id="wForm">
+        <h3>Change Password</h3>
+        <div class="form-grid">
+          <div><label>Current Password</label><input id="oldPw" type="password" required></div>
+          <div><label>New Password</label><input id="newPw" type="password" minlength="6" required></div>
+        </div>
+        <button class="btn">Change Password</button>
+      </form>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

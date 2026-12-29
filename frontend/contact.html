@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - Giga Mall</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="navbar"></header>
+  <main>
+    <div class="container" id="page">
+      <div class="layout">
+
+        <form class="panel" id="form">
+          <h3>Delivery Details</h3>
+          <div class="form-grid">
+            <div><label>Full Name</label><input id="cName" required></div>
+            <div><label>Phone</label><input id="cPhone" required></div>
+            <div><label>City</label><input id="cCity" required></div>
+          </div>
+          <div class="field">
+            <label>Full Address</label>
+            <textarea id="cAddress" rows="3" required></textarea>
+          </div>
+
+          <h3 style="margin:18px 0 10px">Payment Method</h3>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="COD" checked>
+            💵 Cash on Delivery (pay when you receive)
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="Transfer">
+            📱 JazzCash / Easypaisa / Bank Transfer
+          </label>
+
+          <div id="transferBox" hidden>
+            <div class="note" id="payInfo"></div>
+            <div class="field">
+              <label>Transaction ID</label>
+              <input id="cTxn" placeholder="Enter the ID after you pay">
+            </div>
+          </div>
+
+          <button class="btn full" id="placeBtn">Place Order</button>
+        </form>
+
+        <div class="panel">
+          <h3>Order Summary</h3>
+          <div id="lines"></div>
+          <div class="coupon">
+            <input id="coupon" placeholder="Coupon code">
+            <button type="button" class="btn light" id="applyBtn">Apply</button>
+          </div>
+          <div id="sumBox"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

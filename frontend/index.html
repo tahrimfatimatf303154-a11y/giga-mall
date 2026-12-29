@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giga Mall - Online Shopping</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="navbar"></header>
+  <main>
+    <section class="hero">
+      <h1 id="heroTitle">Giga Shopping Mall</h1>
+      <p id="heroSub"></p>
+      <a href="/shop.html" class="btn">Start Shopping</a>
+    </section>
+
+    <div class="container">
+      <h2 class="title">Categories</h2>
+      <div class="cats" id="cats"></div>
+
+      <section id="saleSec" hidden>
+        <h2 class="title">🔥 Sale <a href="/shop.html?sale=1">View all →</a></h2>
+        <div class="grid" id="saleList"></div>
+      </section>
+
+      <section id="featSec" hidden>
+        <h2 class="title">⭐ Featured <a href="/shop.html">View all →</a></h2>
+        <div class="grid" id="featList"></div>
+      </section>
+
+      <section id="newSec" hidden>
+        <h2 class="title">🆕 New Arrivals <a href="/shop.html">View all →</a></h2>
+        <div class="grid" id="newList"></div>
+      </section>
+
+      <div class="perks">
+        <div class="perk">🚚<br><b>Delivery all over Pakistan</b></div>
+        <div class="perk">💵<br><b>Cash on Delivery</b></div>
+        <div class="perk">🔄<br><b>Easy returns</b></div>
+        <div class="perk">🔒<br><b>Safe shopping</b></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
